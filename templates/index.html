@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot</title>
+</head>
+<body>
+    <h2>Smart Chatbot</h2>
+    <form id="chat-form">
+        <input type="text" id="user-input" placeholder="Type message...">
+        <button type="submit">Send</button>
+    </form>
+    <div id="chat-box"></div>
+
+    <script>
+        document.getElementById("chat-form").onsubmit = async function(e) {
+            e.preventDefault();
+            let userInput = document.getElementById("user-input").value;
+            
+            let response = await fetch("/get", {
+                method: "POST",
+                headers: {"Content-Type": "application/x-www-form-urlencoded"},
+                body: "msg=" + userInput
+            });
+            
+            let data = await response.json();
+            document.getElementById("chat-box").innerHTML += 
+                "<p><b>You:</b> " + userInput + "</p>" +
+                "<p><b>Bot:</b> " + data.response + "</p>";
+        };
+    </script>
+</body>
+</html>
